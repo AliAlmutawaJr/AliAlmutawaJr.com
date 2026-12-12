@@ -8,7 +8,7 @@ import matter from 'gray-matter'
 import SiteBar from '../../SiteBar'
 import SiteFoot from '../../SiteFoot'
 import BigA from '../../BigA'
-import { getPosts } from '../../posts'
+import { getPosts, bandColors } from '../../posts'
 
 type PostProps = { params: { id: string } }
 
@@ -47,11 +47,12 @@ export default async function Post({ params }: PostProps) {
   const newer = i > 0 ? all[i - 1] : null
   const older = i >= 0 && i < all.length - 1 ? all[i + 1] : null
   const cover = all[i]?.image
+  const band = bandColors(data.color)
 
   return (
     <>
       <SiteBar />
-      <section className="band post-head">
+      <section className="band post-head" style={{ '--band': band.color, '--on': band.ink } as React.CSSProperties}>
         <BigA />
         <div className="wrap">
           <Link href="/blog" className="back">← All writing</Link>

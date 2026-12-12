@@ -1,6 +1,7 @@
 ---
 title: "The Evolution of Pattern Matching in Pie"
 description: "Matching against value? type? structure?"
+color: "#ff4b1f"
 ---
 
 ## Introduction

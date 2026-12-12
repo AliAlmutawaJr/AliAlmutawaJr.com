@@ -1,6 +1,7 @@
 ---
 title: "The Namespace Problem!"
 description: "A view into a problem I encountered during the development of Pie Lang!"
+color: "#2b3dff"
 ---
 
 ### Introduction: Dynamic Scoping

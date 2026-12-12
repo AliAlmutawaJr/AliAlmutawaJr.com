@@ -1,6 +1,7 @@
 ---
 title: "Pie's Type System!"
 description: "What happens when you add every 'cool' idea that comes to your mind?"
+color: "#ffc928"
 ---
 
 ## Introduction

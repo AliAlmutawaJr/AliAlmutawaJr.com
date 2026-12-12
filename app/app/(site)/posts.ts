@@ -21,3 +21,10 @@ export function getPosts(): PostMeta[] {
     .filter(p => p.title.trim() !== '')
     .sort((a, b) => b.id.localeCompare(a.id, undefined, { numeric: true }))
 }
+
+export function bandColors(color?: unknown) {
+  const c = typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color) ? color : '#ff8fc7'
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  return { color: c, ink: lum < 0.2 ? '#ffffff' : '#111111' }
+}
