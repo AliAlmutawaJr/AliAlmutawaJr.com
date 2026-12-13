@@ -1,6 +1,7 @@
 ---
-title: "Par a Meter"
+title: "Consistenting of Consistency!"
 description: "How consistent are you willing to be?"
+color: "#7a5cff"
 ---
 
 
