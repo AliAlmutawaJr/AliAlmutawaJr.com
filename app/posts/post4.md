@@ -39,7 +39,7 @@ void foo(auto [a, b, c]);
 ```
 
 ### What does Pie do about this?
-You're gonna see throughout this blog post that Pie's implementation mentality revolves around 2 things:
+You're gonna see throughout this blog post that Pie's implementation mentality revolves around 2 principles:
 
 1. Be consistent
 1. If the compiler can do it for you, then it shall
@@ -109,7 +109,7 @@ but it doesn't allow for arbitrary expressions:
 void foo(int a, union { int x; } b);
 ```
 
-Going back to the consistency, the equivalent piece of code works:
+Going back to consistency (principle 1), the equivalent piece of code works:
 ```cpp
 {
     int a;
@@ -127,14 +127,15 @@ Pie unpackments, which I talk more in-depth about in the [previous blog post](ht
 list = {1, 2, 3};
 {a, b, c} = list;
 ```
-I call them unpackments because `unpack + assignment`. Similarly, unpackmeters are `unpack + parameters`:
+I call them unpackments because `unpack + assignment`.
+
+To be consistent (principle 1), parameters can also be unpackments, which are called unpackmeters since `unpack + parameters`:
 ```pie
 foo = ({a, b, c}) => c;
 
 list = {1, 2, 3};
 foo(list);
 ```
-
 
 ### Unpackmeter Packs:
 Unpackmeters may also be packs:
@@ -161,10 +162,11 @@ foo = (a, b, c) => a;
 
 foo(c = 1, 2, b = 3);
 ```
-Keyword arguments are not required to be at the end of the argument list.\
 `a` is `2`\
 `b` is `3`\
 `c` is `1`
+
+Keyword arguments are not required to be at the end of the argument list, because the compiler can figure out what you meant (principle 2). Some other languages, such as Python, force you to have keyword arguments at the end of the arguments list.
 
 
 
