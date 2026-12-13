@@ -63,8 +63,8 @@ foo = (a, b) => {
 ```
 Note that Pie has implicit returns. In fact, there is no "explicit return."
 
-### Auto Currying
-Pie closures auto curry when the number of arguments passed is less than the number of parameters required:
+### Partial Application
+Pie closures can be partially applied when the number of arguments passed is less than the number of parameters required:
 ```pie
 add = (a, b) => a + b;
 increment = add(1);
@@ -85,7 +85,7 @@ foo = (first, second, ...args) => 1;
 bar = (...args, last) => 2;
 baz = (first, ...args, second2last, last) => 3;
 ```
-The reason for this choice is that the compiler _can_ indeed figure out what arguments need to be part of the pack or not. Following principle 2, if the compiler knows to distribute the arguments properly, then it should! Calling `foo` with one argument curries it. Calling it with two arguments invokes it with `args` being the empty pack.
+The reason for this choice is that the compiler _can_ indeed figure out what arguments need to be part of the pack or not. Following principle 2, if the compiler knows to distribute the arguments properly, then it should! Calling `foo` with one argument partially applies it. Calling it with two arguments invokes it with `args` being the empty pack.
 
 
 ### Eager Parameters
