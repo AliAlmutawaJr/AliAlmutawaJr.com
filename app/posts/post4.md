@@ -175,7 +175,7 @@ Pie has something it calls a "wall" which separates positional-only and keyword-
 ```pie
 foo = (a; b) => a;
 ```
-The semicolon (`;`) is the wall. It separates `a` and `b` into 2 zones. The first zone, before the `;` is the positional-only parameters. The second zone is the keyword-only parameters.
+The semicolon (`;`) is the wall. It separates `a` and `b` into 2 zones. The first zone, before the `;` is for the positional-only parameters. The second zone is for the keyword-only parameters.
 
 To call `foo`, you must do as such:
 ```pie
@@ -199,7 +199,7 @@ To add "either" parameters to a function, just add a second "wall":
 ```pie
 foo = (a, b; p, q; x, y) => a;
 ```
-The first zone includes positional-only parameters. The second zone includes "either" parameters. The last zone includes keyword-only.\
+The first zone includes positional-only parameters. The second zone includes "either" parameters. The last zone includes keyword-only parameters.\
 `a` & `b` are positional-only.\
 `p` & `q` are either.\
 `x` & `y` are keyword-only.
