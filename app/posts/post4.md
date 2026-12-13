@@ -94,10 +94,10 @@ A parameter can refer to a previous parameter in its type and default value:
 foo = (T: Type, b: T) => b;
 bar = (a, b = a) => b;
 ```
-More arbitrary expressions can be used in the type of a parameter:
+More arbitrary expressions can also be used:
 ```pie
 foo = (T: Type, b: union { Int; T; }) => b;
-foo = (a, b: typeOf(a)) => b;
+foo = (a, b: typeOf(a) = a + a) => b;
 ```
 C++ allows for a similar thing:
 ```cpp
