@@ -2,6 +2,7 @@ import SiteBar from '../SiteBar'
 import SiteFoot from '../SiteFoot'
 import BigA from '../BigA'
 import PostList from '../PostList'
+import BandTint from '../BandTint'
 import { getPosts } from '../posts'
 
 export default function Blog() {
@@ -10,6 +11,7 @@ export default function Blog() {
     <>
       <SiteBar />
       <section className="band">
+        <BandTint color="#ff8fc7" ink="#111111" />
         <BigA />
         <div className="wrap">
           <p className="kicker">Writing</p>

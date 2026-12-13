@@ -1,0 +1,309 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Pie Lang",
+  "scopeName": "source.pie",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#booleans"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
+      "include": "#customOperators"
+    },
+    {
+      "include": "#functionCalls"
+    },
+    {
+      "include": "#fieldAccess"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#blocks"
+    },
+    {
+      "include": "#identifiers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.dot-colon.pie",
+          "begin": "\\.:(?!:)",
+          "end": "$"
+        },
+        {
+          "name": "comment.block.dot-colon-colon.pie",
+          "begin": "\\.::",
+          "end": "::\\."
+        }
+      ]
+    },
+    "blocks": {
+      "patterns": [
+        {
+          "name": "meta.block.pie",
+          "begin": "\\{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.block.begin.pie"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.block.end.pie"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.pie",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.pie",
+              "match": "\\\\."
+            },
+            {
+              "name": "meta.embedded.line.pie",
+              "begin": "\\{",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.embedded.begin.pie"
+                }
+              },
+              "end": "\\}",
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.embedded.end.pie"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.other.backtick.pie",
+          "begin": "`",
+          "end": "`",
+          "patterns": [
+            {
+              "name": "string.quoted.other.backtick.pie",
+              "match": "\\$\\$[A-Za-z0-9_'?!@#$%^&|*+~\\-\\\\/<>\\[\\]=]*"
+            },
+            {
+              "name": "meta.embedded.line.hole.pack.pie",
+              "begin": "\\$\\.\\.\\.\\{",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.embedded.begin.pie"
+                }
+              },
+              "end": "\\}",
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.embedded.end.pie"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "name": "meta.embedded.line.hole.pie",
+              "begin": "\\$\\{",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.embedded.begin.pie"
+                }
+              },
+              "end": "\\}",
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.embedded.end.pie"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "name": "constant.character.escape.hole.pack.pie",
+              "match": "\\$\\.\\.\\.[A-Za-z0-9_'?!@#$%^&|*+~\\-\\\\/<>\\[\\]=]+"
+            },
+            {
+              "name": "constant.character.escape.hole.pie",
+              "match": "\\$[A-Za-z0-9_'?!@#$%^&|*+~\\-\\\\/<>\\[\\]=]+"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.pie",
+          "match": "\\b\\d+(\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.pie",
+          "match": "\\b(infix|prefix|suffix|exfix|mixfix|class|self|union|enum|match|loop|break|continue|break|import|space|use|if|else|as)\\b"
+        },
+        {
+          "name": "constant.language.boolean.pie",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.types.pie",
+          "match": "\\b(Int|Double|Bool|String|Any|Type|Syntax)\\b"
+        }
+      ]
+    },
+    "patternSyntax": {
+      "patterns": [
+        {
+          "name": "meta.pattern.equals-var.pie",
+          "match": "(=)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.pattern.equals.pie"
+            },
+            "2": {
+              "name": "variable.other.readonly.pie"
+            }
+          }
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.pie",
+          "match": "\\b__builtin_\\w+\\b"
+        }
+      ]
+    },
+    "customOperators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.custom.pie",
+          "match": "\\b(prefix|infix|suffix|mixfix)\\s*\\([^\\)]+\\)\\s*([a-zA-Z_][a-zA-Z0-9_]*|[^a-zA-Z0-9_\\s])"
+        }
+      ]
+    },
+    "functionCalls": {
+      "patterns": [
+        {
+          "name": "entity.name.function.pie",
+          "match": "\\b[A-Za-z0-9_!@#$%^*+~\\-]+\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "fieldAccess": {
+      "patterns": [
+        {
+          "name": "variable.other.member.pie",
+          "match": "\\b[A-Za-z0-9_!@#$%^*+~\\-]+\\.[A-Za-z0-9_!@#$%^*+~\\-]+\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.terminator.pie",
+          "match": ";"
+        },
+        {
+          "name": "keyword.operator.accessor.dot.pie",
+          "match": "\\."
+        },
+        {
+          "name": "keyword.operator.arrow.pie",
+          "match": "=>"
+        },
+        {
+          "name": "keyword.operator.guard.pie",
+          "match": "&"
+        },
+        {
+          "name": "keyword.operator.alternation.pie",
+          "match": "\\|"
+        },
+        {
+          "name": "keyword.operator.spread.pie",
+          "match": "\\.\\.\\."
+        },
+        {
+          "name": "keyword.operator.assignment.pie",
+          "match": "="
+        },
+        {
+          "name": "punctuation.definition.group.begin.pie",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.definition.group.end.pie",
+          "match": "\\)"
+        },
+        {
+          "name": "keyword.operator.colon.pie",
+          "match": ":"
+        },
+        {
+          "name": "keyword.operator.comma.pie",
+          "match": ","
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "name": "variable.other.pie",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_']*\\b"
+        },
+        {
+          "name": "variable.other.symbol.pie",
+          "match": "[!@#$%^&*+\\-~/=<>?|]+"
+        }
+      ]
+    }
+  }
+}

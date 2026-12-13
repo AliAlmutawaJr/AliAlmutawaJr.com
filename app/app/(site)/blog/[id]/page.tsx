@@ -9,6 +9,8 @@ import SiteBar from '../../SiteBar'
 import SiteFoot from '../../SiteFoot'
 import BigA from '../../BigA'
 import { getPosts, bandColors } from '../../posts'
+import BandTint from '../../BandTint'
+import { getHighlighter } from '../../highlight'
 
 type PostProps = { params: { id: string } }
 
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: PostProps): Promise<Metadata>
   const { id } = params
   const post = readPost(id)
   if (!post) return { title: 'Post Not Found' }
-  const postTitle = post.data.title || id.replace(/-/g, ' ')
+  const postTitle = String(post.data.title || id.replace(/-/g, ' ')).replace(/!$/, '')
   return {
     metadataBase: new URL('https://www.alialmutawajr.com'),
     title: postTitle,
@@ -48,11 +50,13 @@ export default async function Post({ params }: PostProps) {
   const older = i >= 0 && i < all.length - 1 ? all[i + 1] : null
   const cover = all[i]?.image
   const band = bandColors(data.color)
+  const hl = await getHighlighter()
 
   return (
     <>
       <SiteBar />
       <section className="band post-head" style={{ '--band': band.color, '--on': band.ink } as React.CSSProperties}>
+        <BandTint color={band.color} ink={band.ink} />
         <BigA />
         <div className="wrap">
           <Link href="/blog" className="back">← All writing</Link>
@@ -63,7 +67,22 @@ export default async function Post({ params }: PostProps) {
       <main className="wrap">
         {cover && <img className="cover" src={cover} alt="" />}
         <article className="prose">
-          <ReactMarkdown>{content}</ReactMarkdown>
+          <ReactMarkdown
+            components={{
+              // ```pie blocks get Pie syntax highlighting; other blocks stay plain
+              pre({ node, children, ...rest }) {
+                const code = node?.children?.[0] as any
+                const cls: string[] = code?.properties?.className || []
+                if (cls.includes('language-pie')) {
+                  const text = (code.children || []).map((c: any) => c.value || '').join('').replace(/\n$/, '')
+                  return <div dangerouslySetInnerHTML={{ __html: hl.codeToHtml(text, { lang: 'pie', theme: 'pie-site' }) }} />
+                }
+                return <pre {...rest}>{children}</pre>
+              },
+            }}
+          >
+            {content}
+          </ReactMarkdown>
         </article>
         {(newer || older) && (
           <nav className="more" aria-label="More posts">
