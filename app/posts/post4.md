@@ -1,5 +1,5 @@
 ---
-title: "Consistenting of Consistency!"
+title: "The Argument for Parameters!"
 description: "How consistent are you willing to be?"
 color: "#7a5cff"
 ---
